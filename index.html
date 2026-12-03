@@ -11,24 +11,13 @@
     'DECEMBER50'
   ];
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MHPZ8W5X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8DJVN4Q"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PH5D74V4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager (GA4 + Google Ads conversion) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PH5D74V4');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VoltCheck — EV akkumulátor diagnosztika</title>
 <meta name="description" content="Akkumulátor-diagnosztika elektromos és hibrid autókhoz. Kiszállunk, megmérjük az akksi állapotát (SOH), és aznap átadjuk a CARA-tanúsított jelentést.">
@@ -489,6 +478,10 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PH5D74V4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <nav aria-label="Főmenü">
   <a href="#" class="logo" aria-label="VoltCheck"><span class="logo-dot"></span>VoltCheck</a>
@@ -1525,6 +1518,13 @@ form.addEventListener('submit', async (e) => {
       const msg = document.getElementById('success-msg');
       msg.classList.add('visible');
       msg.scrollIntoView({behavior:'smooth', block:'center'});
+      // Google Ads conversion: "Ajánlatkérés" (sent through GTM-PH5D74V4)
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', 'conversion', {
+        send_to: 'AW-18560230938/88lZCKSWu7UdEJrMmpJF',
+        transaction_id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+      });
+      window.dataLayer.push({ event: 'form_submit_success' });
     } else {
       showError('err_generic');
       submitLabel.textContent = originalLabel;
