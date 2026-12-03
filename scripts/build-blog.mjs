@@ -17,7 +17,7 @@ const fail = (file, msg) => { throw new Error(`blog/${file}: ${msg}`); };
 
 const indexHtml = await readFile(path.join(ROOT, 'index.html'), 'utf8');
 // Reuse the tracking tags from index.html so blog pages stay in sync with the home page.
-const analytics = (indexHtml.match(/<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>\s*<script>[\s\S]*?<\/script>/g) || []).join('\n');
+const analytics = (indexHtml.match(/<!-- Google Tag Manager [^>]*-->[\s\S]*?<!-- End Google Tag Manager -->/) || [''])[0];
 if (!analytics) throw new Error('No Google tag snippets found in index.html');
 
 const fmtDate = (d) => new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
