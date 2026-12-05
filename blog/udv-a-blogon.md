@@ -6,7 +6,7 @@ description: "Elindult a VoltCheck blog. Itt írunk az elektromos és hibrid aut
 
 Üdv a VoltCheck blogon!
 
-A VoltCheck mobil akkumulátor-diagnosztikát végez elektromos és hibrid autókhoz. Kiszállunk hozzád, megmérjük az akkumulátor állapotát (SOH), és aznap átadjuk a CARA-tanúsított jelentést.
+A VoltCheck mobil akkumulátor-diagnosztikát végez elektromos és hibrid autókhoz. Kiszállunk hozzád, megmérjük az akkumulátor állapotát (SOH), és az eredményt azonnal, a helyszínen átadjuk CARA-tanúsított jelentéssel.
 
 Az akkumulátor az elektromos autó legdrágább alkatrésze, és kívülről nem látszik rajta, hogy milyen állapotban van. Ezért indítottuk ezt a blogot: hogy érthetően, egy helyen megtaláld, amit erről tudni érdemes.
 
