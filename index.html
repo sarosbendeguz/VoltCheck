@@ -605,17 +605,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     footer { flex-direction: column; text-align: center; }
   }
 
-  /* December promo pop-up */
-  .promo-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1.25rem; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); }
-  .promo-overlay.open { display: flex; animation: promoFade 0.25s ease-out; }
-  .promo-box { position: relative; width: min(560px, 100%, 85vh); aspect-ratio: 1 / 1; border: 0.5px solid rgba(255,255,255,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-  .promo-link { display: block; width: 100%; height: 100%; }
-  .promo-link img { display: block; width: 100%; height: 100%; }
-  /* Invisible button placed over the X drawn in the image */
-  .promo-close { position: absolute; top: 2.5%; right: 2.5%; width: 9%; height: 9%; min-width: 40px; min-height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  .promo-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @keyframes promoFade { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
-
   /* December promo card in the hero (replaces the battery animation while the promo runs) */
   .hero-promo ~ .hero-visual { display: none; }
   .hero-promo { position: absolute; z-index: 2; right: clamp(3rem, 9vw, 11rem); top: 50%; transform: translateY(-50%); width: clamp(320px, 28vw, 400px); padding: 2.25rem 2rem 2rem; border: 0.5px solid rgba(200,240,101,0.35); border-radius: 20px; background: linear-gradient(160deg, rgba(200,240,101,0.08) 0%, rgba(255,255,255,0.02) 55%), rgba(10,10,10,0.85); box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.02) inset; opacity: 0; animation: hero-visual-in 1s ease 0.3s forwards; }
@@ -1963,26 +1952,14 @@ document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 setLang(lang);
 </script>
 
-<!-- December promo pop-up: shown once per browser session, until the end of 31 Dec 2026 -->
-<div class="promo-overlay" id="promo" role="dialog" aria-modal="true" aria-label="Decemberi akció: 50% kedvezmény, kuponkód DECEMBER50">
-  <div class="promo-box">
-    <a href="#contact" class="promo-link" id="promo-link">
-      <img src="assets/december-promo.jpg" width="1600" height="1600" alt="Minden december 1 és 31 közötti időpontra 50% kedvezmény. A kuponkód: DECEMBER50">
-    </a>
-    <button type="button" class="promo-close" id="promo-close" aria-label="Bezárás"></button>
-  </div>
-</div>
 <script>
 (function () {
-  // December promo (pop-up + hero card). After this moment both disappear and the battery animation returns.
+  // December promo card. After this moment it disappears and the battery animation returns.
   const PROMO_END = new Date('2027-01-01T00:00:00+01:00');
   const PROMO_CODE = 'DECEMBER50';
-  const KEY = 'promoDec50Seen';
-  const overlay = document.getElementById('promo');
   const heroPromo = document.getElementById('hero-promo');
 
   if (new Date() >= PROMO_END) {
-    overlay.remove();
     heroPromo.remove();
     return;
   }
@@ -2006,27 +1983,6 @@ setLang(lang);
     if (navigator.clipboard) navigator.clipboard.writeText(PROMO_CODE).then(done, applyCoupon);
     else applyCoupon();
   });
-
-  // Pop-up: once per browser session
-  let seen = false;
-  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (seen) return;
-
-  function close() {
-    overlay.classList.remove('open');
-    document.removeEventListener('keydown', onKey);
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  }
-  function onKey(e) { if (e.key === 'Escape') close(); }
-
-  document.getElementById('promo-close').addEventListener('click', close);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-  // Clicking the image jumps to the booking form with the coupon pre-filled
-  document.getElementById('promo-link').addEventListener('click', () => { close(); applyCoupon(); });
-
-  overlay.classList.add('open');
-  document.addEventListener('keydown', onKey);
-  document.getElementById('promo-close').focus({ preventScroll: true });
 })();
 </script>
 </body>
